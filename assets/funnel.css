@@ -2489,23 +2489,22 @@ button.btn--hero:hover {
   display: none;
 }
 
-/* ---- Client logo marquee ---- */
+/* ---- Client logos ---- */
 .client-logos {
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border-soft);
   border-top: 1px solid var(--color-border-soft);
-  overflow: hidden;
-  padding: 28px 0 30px;
+  padding: 42px 5% 48px;
 }
 
 .client-logos__heading {
   color: var(--color-text);
-  font-family: Impact, "Arial Narrow", Haettenschweiler, "Franklin Gothic Condensed", Arial, sans-serif;
-  font-size: clamp(22px, 2vw, 32px);
-  font-weight: 900;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin: 0 auto 20px;
+  line-height: 1.1;
+  margin: 0 auto 42px;
   text-align: center;
 }
 
@@ -2519,65 +2518,40 @@ button.btn--hero:hover {
   text-transform: uppercase;
 }
 
-.client-logos__viewport {
-  --client-logo-gap: 26px;
-  overflow: hidden;
-  padding-inline: var(--client-logo-gap);
-  width: 100%;
-}
-
-.client-logos__track {
+.client-logos__grid {
   align-items: center;
-  animation: client-logo-scroll 34s linear infinite;
-  display: flex;
-  width: max-content;
-}
-
-.client-logos__group {
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-  gap: var(--client-logo-gap);
-  padding-right: var(--client-logo-gap);
+  display: grid;
+  gap: 28px 34px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0 auto;
+  max-width: 1440px;
 }
 
 .client-logo {
-  display: inline-block;
-  flex: 0 0 auto;
-  height: 56px;
+  display: block;
+  height: 118px;
+  justify-self: stretch;
   object-fit: contain;
-  opacity: .82;
-  white-space: nowrap;
+  padding: 24px;
+  width: 100%;
 }
 
 .client-logo--square {
-  width: 78px;
+  width: 100%;
 }
 
 .client-logo--wide {
-  width: 170px;
-}
-
-@keyframes client-logo-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .client-logos__track {
-    animation: none;
-    transform: translateX(0);
-  }
+  width: 100%;
 }
 
 @media (max-width: 560px) {
   .client-logos {
-    padding: 24px 0 26px;
+    padding: 30px 18px 34px;
   }
 
   .client-logos__heading {
-    font-size: 22px;
-    margin-bottom: 16px;
+    font-size: 28px;
+    margin-bottom: 26px;
   }
 
   .client-logos__eyebrow {
@@ -2585,29 +2559,14 @@ button.btn--hero:hover {
     margin-bottom: 16px;
   }
 
-  .client-logos__track {
-    animation-duration: 24s;
-  }
-
-  .client-logos__viewport {
-    --client-logo-gap: 18px;
-  }
-
-  .client-logos__group {
-    gap: var(--client-logo-gap);
-    padding-right: var(--client-logo-gap);
+  .client-logos__grid {
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .client-logo {
-    height: 46px;
-  }
-
-  .client-logo--square {
-    width: 64px;
-  }
-
-  .client-logo--wide {
-    width: 140px;
+    height: 92px;
+    padding: 14px;
   }
 
 }
