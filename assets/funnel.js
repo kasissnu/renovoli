@@ -2,7 +2,7 @@
   const runtimeConfig = window.RENOVOLI_FUNNEL_CONFIG || {};
   const config = {
     optinEndpoint: "",
-    optinRedirectUrl: "/vsl",
+    optinRedirectUrl: "/schedule",
     videoEmbedUrl: "https://www.youtube.com/embed/YOUR_VIDEO_ID",
     calendlyUrl: "https://calendly.com/YOUR_HANDLE/discovery-call",
     ...runtimeConfig
@@ -521,7 +521,7 @@
         }
 
         postIfConfigured(config.optinEndpoint, data).finally(function () {
-          window.location.href = config.optinRedirectUrl || "/vsl";
+          window.location.href = config.optinRedirectUrl || "/schedule";
         });
       });
     }
